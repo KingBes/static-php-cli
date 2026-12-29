@@ -31,10 +31,10 @@ class xlswriter extends Extension
         if (PHP_OS_FAMILY === 'Windows') {
             // fix windows build with openssl extension duplicate symbol bug
             SourcePatcher::patchFile('spc_fix_xlswriter_win32.patch', $this->source_dir);
-            $content = file_get_contents($this->source_dir . '/library/libxlsxwriter/src/theme.c');
+            $content = file_get_contents($this->source_dir . '/library/libxlsx/src/theme.c');
             $bom = pack('CCC', 0xEF, 0xBB, 0xBF);
             if (!str_starts_with($content, $bom)) {
-                file_put_contents($this->source_dir . '/library/libxlsxwriter/src/theme.c', $bom . $content);
+                file_put_contents($this->source_dir . '/library/libxlsx/src/theme.c', $bom . $content);
             }
             return true;
         }
