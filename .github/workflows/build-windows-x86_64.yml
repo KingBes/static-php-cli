@@ -79,7 +79,10 @@ jobs:
       - if: ${{ inputs.build-micro == true }}
         run: echo "SPC_BUILD_MICRO=--build-micro" >> $env:GITHUB_ENV
 
-      - run: ./bin/spc doctor
+      # patch.exe is in Git's unix tools dir, which is not added to PATH on GitHub runners
+      - run: echo "Path=$env:Path;C:\Program Files\Git\usr\bin" >> $env:GITHUB_ENV
+
+      - run: ./bin/spc doctor --auto-fix
 
       # If there's no dependencies cache, fetch sources, with or without debug
       - if: steps.cache-download.outputs.cache-hit != 'true'

@@ -68,6 +68,7 @@ class SourcePatcher
             // get vs version
             $vc = \SPC\builder\windows\SystemUtil::findVisualStudio();
             $vc_matches = match ($vc['version']) {
+                'vs18' => ['VS18', 'Visual C++ 2026'],
                 'vs17' => ['VS17', 'Visual C++ 2022'],
                 'vs16' => ['VS16', 'Visual C++ 2019'],
                 default => ['unknown', 'unknown'],

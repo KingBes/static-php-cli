@@ -18,7 +18,7 @@ class libsodium extends WindowsLibraryBase
     public function validate(): void
     {
         $this->vs_ver_dir = match ($ver = SystemUtil::findVisualStudio()['version']) {
-            'vs17' => '\vs2022',
+            'vs17', 'vs18' => '\vs2022',
             'vs16' => '\vs2019',
             default => throw new EnvironmentException("Current VS version {$ver} is not supported yet!"),
         };

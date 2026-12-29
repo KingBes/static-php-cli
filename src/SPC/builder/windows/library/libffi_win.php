@@ -17,7 +17,7 @@ class libffi_win extends WindowsLibraryBase
     public function validate(): void
     {
         $this->vs_ver_dir = match ($ver = SystemUtil::findVisualStudio()['version']) {
-            'vs17' => '\win32\vs17_x64',
+            'vs17', 'vs18' => '\win32\vs17_x64',
             'vs16' => '\win32\vs16_x64',
             default => throw new EnvironmentException("Current VS version {$ver} is not supported !"),
         };

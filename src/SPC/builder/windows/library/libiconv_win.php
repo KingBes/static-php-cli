@@ -17,7 +17,7 @@ class libiconv_win extends WindowsLibraryBase
     public function validate(): void
     {
         $this->vs_ver_dir = match ($ver = SystemUtil::findVisualStudio()['version']) {
-            'vs17' => '\MSVC17',
+            'vs17', 'vs18' => '\MSVC17',
             'vs16' => '\MSVC16',
             default => throw new EnvironmentException("Current VS version {$ver} is not supported yet!"),
         };
